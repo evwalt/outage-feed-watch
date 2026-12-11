@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.outage-feed-watch.poll</string>
+    <key>ProgramArguments</key>
+    <array>
+        <string>/absolute/path/to/outage-feed-watch/scripts/run_poll.sh</string>
+    </array>
+    <key>EnvironmentVariables</key>
+    <dict>
+        <key>PYTHON_BIN</key>
+        <string>/absolute/path/to/python3.13</string>
+    </dict>
+    <key>StartInterval</key>
+    <integer>900</integer>
+    <key>StandardOutPath</key>
+    <string>/absolute/path/to/outage-feed-watch/data/launchd.log</string>
+    <key>StandardErrorPath</key>
+    <string>/absolute/path/to/outage-feed-watch/data/launchd-error.log</string>
+</dict>
+</plist>

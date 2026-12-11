@@ -1,0 +1,7 @@
+/data/
+/backups/
+*.db
+*.db-shm
+*.db-wal
+*.db-journal
+__pycache__/
