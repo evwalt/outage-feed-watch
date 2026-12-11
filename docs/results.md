@@ -6,7 +6,7 @@ December 11, 2026, 1249 to 1250 PST. The run used a local Intel Mac with macOS 1
 
 The supplied federal statewide catalog URL returned HTTP 404. The California Open Data catalog linked to the public ArcGIS service and its Power Outage Incidents layer. The query returned `UtilityCompany` and `ImpactedCustomers`. It returned `StartDate` and `EstimatedRestoreDate` at the incident level. The monitor used the query response's HTTP `Last-Modified` header for representation freshness. The unmodified `tests/fixtures/incidents.json` was captured from the live layer during discovery on the same date. [California Open Data catalog](https://publish.data.ca.gov/dataset/statewide-power-outages-public-view)
 
-The provider status catalog entry linked to a Maryland Socrata dataset. The distinct `prov_style` values contained no SMUD entry, so the job uses only the California incident layer. [Maryland provider status catalog](https://catalog.data.gov/dataset/power-outages-provider-feed-status)
+The provider status catalog entry linked to a Maryland Socrata dataset. The distinct `prov_style` values contained no SMUD entry. The job uses only the California incident layer. [Maryland provider status catalog](https://catalog.data.gov/dataset/power-outages-provider-feed-status)
 
 ## Live Polls and Recovery
 
