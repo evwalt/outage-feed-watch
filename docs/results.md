@@ -1,14 +1,14 @@
-# Live Results
+# Live results
 
 December 11, 2026, 1249 to 1250 PST. The run used a local Intel Mac with macOS 13.7.8, Python 3.13.7, and SQLite 3.50.4. Command output timestamps use Coordinated Universal Time (UTC).
 
-## Source Check
+## Source check
 
 The supplied federal statewide catalog URL returned HTTP 404. The California Open Data catalog linked to the public ArcGIS service and its Power Outage Incidents layer. The query returned `UtilityCompany` and `ImpactedCustomers`. It returned `StartDate` and `EstimatedRestoreDate` at the incident level. The monitor used the query response's HTTP `Last-Modified` header for representation freshness. The unmodified `tests/fixtures/incidents.json` was captured from the live layer during discovery on the same date. [California Open Data catalog](https://publish.data.ca.gov/dataset/statewide-power-outages-public-view)
 
 The provider status catalog entry linked to a Maryland Socrata dataset. The distinct `prov_style` values contained no SMUD entry. The job uses only the California incident layer. [Maryland provider status catalog](https://catalog.data.gov/dataset/power-outages-provider-feed-status)
 
-## Live Polls and Recovery
+## Live polls and recovery
 
 Three live polls completed about four to five seconds apart. The first stored a snapshot and the next two reused it. The default targets passed. The restored copy matched the live database on all row counts and the checksum for snapshots, outages, and polls.
 
@@ -46,7 +46,7 @@ Restore verified
 Exit status: 0
 ```
 
-## Alert Drill
+## Alert drill
 
 The report read the same database with a deliberately low staleness threshold and wrote the alert to a separate drill log.
 
@@ -67,6 +67,6 @@ $ cat data/drill-alerts.log
 2026-12-11T20:50:45.133Z ALERT | feed age 6.5 min exceeds 0.01 min
 ```
 
-## Offline Verification
+## Offline verification
 
 `python3 -m unittest` returned `OK` with exit status 0. The launchd property list passed `plutil -lint`, and all shell scripts passed `sh -n`. An offline shell smoke test confirmed setup, reporting after a failed poll, exit status propagation, and teardown. The scheduler examples were left inactive.

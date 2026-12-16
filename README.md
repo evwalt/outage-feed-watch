@@ -16,14 +16,14 @@ ArcGIS incident layer → poll → SQLite → report → alerts log and exit sta
 
 `scripts/run_poll.sh` runs the report after every poll, including failed polls. The examples in `deploy/` schedule the job every 15 minutes with cron or launchd.
 
-## Design Decisions
+## Design decisions
 
 - **One request per poll.** The statewide [incident query](https://services.arcgis.com/BLN4oKB0N1YSgvY8/arcgis/rest/services/Power_Outages_%28View%29/FeatureServer/0/query?where=1%3D1&outFields=%2A&f=json) supplies the total count and the features that match `UtilityCompany = SMUD`. The job validates the response and records transport or data errors. Any missing `ImpactedCustomers` value among matching incidents makes the total unknown.
 - **Freshness follows the response.** The query schema has incident dates and no feed update field. The report uses the HTTP `Last-Modified` header as the age of the served representation. The header can reflect ArcGIS caching and cannot establish when SMUD last published data. Missing timestamps stay unknown. The separately cataloged provider status dataset covers Maryland utilities. [Maryland provider status catalog](https://catalog.data.gov/dataset/power-outages-provider-feed-status)
 - **Every poll counts.** Each attempt contributes to availability, including failures and successful repeats. Successful polls sharing a feed timestamp reuse one snapshot and one set of outage rows. Without a timestamp, equivalent monitored content reuses one snapshot. Latency percentiles use the nearest rank among successful polls.
 - **Recovery is verifiable.** Backups use SQLite's online backup API. Restore requires a fresh path, and verification compares table counts and a SHA-256 checksum covering snapshots, outages, and polls.
 
-## Getting Started
+## Getting started
 
 ### Prerequisites
 
@@ -57,7 +57,7 @@ The December 11, 2026 live run recorded 100% availability across three polls. Th
 - Evaluate a utility-level heartbeat for upstream freshness.
 - Define snapshot retention and a backup rotation schedule.
 
-## Repository Structure
+## Repository structure
 
 | Path | Contents |
 | --- | --- |
